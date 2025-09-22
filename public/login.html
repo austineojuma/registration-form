@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>University Portal - Login</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .login-container {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 400px;
+      padding: 30px;
+      text-align: center;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .logo {
+      margin-bottom: 25px;
+    }
+
+    .logo-icon {
+      font-size: 3rem;
+      color: #1a4b8c;
+      margin-bottom: 10px;
+    }
+
+    .logo-text {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #1a4b8c;
+    }
+
+    .welcome-text {
+      color: #7f8c8d;
+      margin-bottom: 25px;
+      font-size: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      text-align: left;
+      position: relative;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: #2c3e50;
+    }
+
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 14px;
+      padding-right: 40px; /* for eye icon */
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 16px;
+      transition: border 0.3s;
+    }
+
+    input[type="email"]:focus,
+    input[type="password"]:focus {
+      border-color: #3498db;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 12px;
+      top: 40px;
+      cursor: pointer;
+      color: #7f8c8d;
+    }
+
+    .options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .remember {
+      display: flex;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    .remember input {
+      margin-right: 6px;
+    }
+
+    .forgot-password {
+      color: #3498db;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .forgot-password:hover {
+      text-decoration: underline;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 14px;
+      background: #1a4b8c;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .login-btn:hover {
+      background: #153e76;
+    }
+
+    .signup-link {
+      margin-top: 20px;
+      color: #7f8c8d;
+      font-size: 0.95rem;
+    }
+
+    .signup-link a {
+      color: #3498db;
+      text-decoration: none;
+    }
+
+    .signup-link a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      margin-top: 30px;
+      color: #7f8c8d;
+      font-size: 0.85rem;
+    }
+
+    .message-success {
+      background: #eafaf1;
+      color: #2d7a4c;
+      border: 1px solid #2ecc71;
+    }
+
+    .message-error {
+      background: #fdecea;
+      color: #c0392b;
+      border: 1px solid #e74c3c;
+    }
+
+    #messageBox {
+      display: none;
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      text-align: left;
+    }
+
+    /* ✅ Responsive tweaks */
+    @media (max-width: 500px) {
+      .login-container {
+        padding: 20px;
+      }
+      .logo-text {
+        font-size: 1.5rem;
+      }
+      .welcome-text {
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="logo">
+      <i class="fas fa-graduation-cap logo-icon"></i>
+      <div class="logo-text">University Portal</div>
+    </div>
+
+    <p class="welcome-text">Sign in to access your student account</p>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" required placeholder="Enter your email" />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required placeholder="Enter your password" />
+        <i class="fas fa-eye toggle-password" id="togglePassword"></i>
+      </div>
+
+      <div class="options">
+        <div class="remember">
+          <input type="checkbox" id="remember" name="remember" />
+          <label for="remember">Remember me</label>
+        </div>
+        <a href="#" class="forgot-password">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="login-btn">Sign In</button>
+    </form>
+
+    <div id="messageBox"></div>
+
+    <div class="signup-link">
+      Don't have an account? <a href="test.html">Sign up</a>
+    </div>
+
+    <footer>
+      <p>© 2023 University Portal. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <script>
+    // ✅ Password toggle
+    const togglePassword = document.getElementById("togglePassword");
+    const passwordField = document.getElementById("password");
+
+    togglePassword.addEventListener("click", () => {
+      const type = passwordField.type === "password" ? "text" : "password";
+      passwordField.type = type;
+      togglePassword.classList.toggle("fa-eye-slash");
+    });
+
+    // ✅ Login script
+    document.getElementById("loginForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const messageBox = document.getElementById("messageBox");
+
+      try {
+        const response = await fetch("/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password }),
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          messageBox.textContent = "✅ Login successful! Redirecting to dashboard...";
+          messageBox.className = "message-success";
+          messageBox.style.display = "block";
+
+          setTimeout(() => {
+            window.location.href = "dashboard.html";
+          }, 2000);
+        } else {
+          messageBox.textContent = "❌ Invalid email or password!";
+          messageBox.className = "message-error";
+          messageBox.style.display = "block";
+        }
+      } catch (error) {
+        messageBox.textContent = "⚠️ Server error. Please try again later.";
+        messageBox.className = "message-error";
+        messageBox.style.display = "block";
+      }
+    });
+  </script>
+</body>
+</html>

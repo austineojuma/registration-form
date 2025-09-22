@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Courses Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f6f9;
+    }
+
+    header {
+      background: #2d89ef;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 24px;
+    }
+
+    .container {
+      padding: 20px;
+      display: flex;
+      gap: 30px;
+    }
+
+    .courses, .my-courses {
+      flex: 1;
+    }
+
+    h2 {
+      text-align: center;
+      color: #2d89ef;
+    }
+
+    .course-card {
+      background: white;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .course-info {
+      max-width: 75%;
+    }
+
+    .course-title {
+      font-size: 18px;
+      font-weight: bold;
+      color: #2d89ef;
+    }
+
+    .course-code {
+      font-size: 14px;
+      font-weight: bold;
+      color: #444;
+    }
+
+    .course-desc {
+      font-size: 14px;
+      color: #555;
+    }
+
+    button {
+      background: #2d89ef;
+      color: white;
+      padding: 8px 15px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #1b5dab;
+    }
+
+    .delete-btn {
+      background: #e74c3c;
+    }
+
+    .delete-btn:hover {
+      background: #c0392b;
+    }
+  </style>
+</head>
+<body>
+  <header>📚 University Courses Dashboard</header>
+
+  <div class="container">
+    <!-- Available Courses -->
+    <div class="courses">
+      <h2>Available Courses</h2>
+      <div id="courses"></div>
+    </div>
+
+    <!-- My Courses -->
+    <div class="my-courses">
+      <h2>My Courses</h2>
+      <div id="myCourses"></div>
+    </div>
+  </div>
+
+  <script>
+    const courses = [
+      { code: "CS101", title: "Computer Science 101", desc: "Introduction to programming, algorithms, and problem-solving." },
+      { code: "CS201", title: "Data Structures & Algorithms", desc: "Learn efficient data handling and algorithm design." },
+      { code: "CS205", title: "Database Systems", desc: "Relational databases, SQL queries, and optimization." },
+      { code: "WD101", title: "Web Development", desc: "HTML, CSS, JavaScript, and full-stack development basics." },
+      { code: "MD202", title: "Mobile App Development", desc: "Creating Android and iOS apps using modern frameworks." },
+      { code: "AI202", title: "Artificial Intelligence", desc: "Principles of AI, machine learning, and expert systems." },
+      { code: "ML301", title: "Machine Learning", desc: "Supervised, unsupervised, and reinforcement learning techniques." },
+      { code: "CYB210", title: "Cybersecurity", desc: "Network security, cryptography, and threat prevention." },
+      { code: "CLOUD310", title: "Cloud Computing", desc: "AWS, Azure, and cloud-native application development." },
+      { code: "OS101", title: "Operating Systems", desc: "Processes, memory management, and file systems." },
+      { code: "NET201", title: "Computer Networks", desc: "TCP/IP, routing, switching, and communication protocols." },
+      { code: "SE301", title: "Software Engineering", desc: "Agile methodologies, project management, and software design." },
+      { code: "HCI205", title: "Human-Computer Interaction", desc: "Designing user-friendly and accessible applications." },
+      { code: "DMK101", title: "Digital Marketing", desc: "SEO, social media marketing, and online branding." },
+      { code: "BM200", title: "Business Management", desc: "Organizational leadership, decision making, and teamwork." },
+      { code: "ACC101", title: "Accounting & Finance", desc: "Financial statements, auditing, and investment principles." },
+      { code: "ECO201", title: "Economics", desc: "Microeconomics, macroeconomics, and market analysis." },
+      { code: "BIO310", title: "Biotechnology", desc: "Molecular biology, genetics, and industrial applications." },
+      { code: "CIV220", title: "Civil Engineering", desc: "Structural analysis, construction, and urban planning." },
+      { code: "MECH210", title: "Mechanical Engineering", desc: "Thermodynamics, design, and manufacturing processes." },
+      { code: "ELEC210", title: "Electrical Engineering", desc: "Circuit design, power systems, and electronics." },
+      { code: "ENV101", title: "Environmental Science", desc: "Sustainability, ecology, and climate change solutions." },
+      { code: "PSY101", title: "Psychology", desc: "Human behavior, mental health, and cognitive processes." },
+      { code: "EDU200", title: "Education Studies", desc: "Teaching strategies, curriculum design, and pedagogy." }
+    ];
+
+    const myCourses = [];
+
+    function renderCourses() {
+      const courseContainer = document.getElementById("courses");
+      courseContainer.innerHTML = "";
+      courses.forEach(course => {
+        const card = document.createElement("div");
+        card.className = "course-card";
+        card.innerHTML = `
+          <div class="course-info">
+            <div class="course-title">${course.title}</div>
+            <div class="course-code">Code: ${course.code}</div>
+            <div class="course-desc">${course.desc}</div>
+          </div>
+          <button onclick="addCourse('${course.code}')">Add</button>
+        `;
+        courseContainer.appendChild(card);
+      });
+    }
+
+    function renderMyCourses() {
+      const myCoursesContainer = document.getElementById("myCourses");
+      myCoursesContainer.innerHTML = "";
+      if (myCourses.length === 0) {
+        myCoursesContainer.innerHTML = "<p>No courses added yet.</p>";
+      } else {
+        myCourses.forEach(course => {
+          const card = document.createElement("div");
+          card.className = "course-card";
+          card.innerHTML = `
+            <div class="course-info">
+              <div class="course-title">${course.title}</div>
+              <div class="course-code">Code: ${course.code}</div>
+              <div class="course-desc">${course.desc}</div>
+            </div>
+            <button class="delete-btn" onclick="deleteCourse('${course.code}')">Delete</button>
+          `;
+          myCoursesContainer.appendChild(card);
+        });
+      }
+    }
+
+    function addCourse(code) {
+      const course = courses.find(c => c.code === code);
+      if (!myCourses.includes(course)) {
+        myCourses.push(course);
+        renderMyCourses();
+      } else {
+        alert("Course " + code + " is already in your list!");
+      }
+    }
+
+    function deleteCourse(code) {
+      const index = myCourses.findIndex(c => c.code === code);
+      if (index !== -1) {
+        myCourses.splice(index, 1);
+        renderMyCourses();
+      }
+    }
+
+    // Initial render
+    renderCourses();
+    renderMyCourses();
+  </script>
+</body>
+</html>
